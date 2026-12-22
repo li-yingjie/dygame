@@ -1,0 +1,1 @@
+{"name":"press","scripts":{"build":"node build.cjs"},"dependencies":{"esbuild":"^0.25.4","playwright":"^1.55.0","qrcode":"^1.5.4","three":"^0.173.0","ws":"^8.23.4"}}

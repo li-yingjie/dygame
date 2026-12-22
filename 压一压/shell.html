@@ -1,0 +1,118 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>压一压 · 液压实验室</title>
+<style>
+:root{
+ --panel:linear-gradient(180deg,#252a31e8,#14171cf2);
+ --panel-solid:linear-gradient(180deg,#232830,#14171c);
+ --edge:#ffffff22;
+ --amber:#ffbe26;
+ --amber-deep:#e57c04;
+ --danger:#ff4d24;
+}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#191a1b;color:#f3f5f8;font:600 15px system-ui,"PingFang SC",sans-serif;overflow:hidden;touch-action:none}
+canvas,#shade{position:absolute;inset:0;width:100%;height:100%}
+#shade{pointer-events:none;background:linear-gradient(#06090ea6,transparent 20%,transparent 68%,#06090ee0),radial-gradient(ellipse at 50% 48%,transparent 48%,#05080f78)}
+header,nav,button,.row,#money,#meter{display:flex;align-items:center;justify-content:center;gap:10px}
+header{position:absolute;inset:max(18px,env(safe-area-inset-top)) 2.8% auto;justify-content:space-between;z-index:3}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-text{display:flex;flex-direction:column;gap:1px}
+b{font-size:28px;line-height:1;font-style:italic;font-weight:1000;letter-spacing:1.2px;text-shadow:0 3px 8px #0009}
+.sub{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2.4px;color:#ffb928c8;text-transform:uppercase;padding-left:2px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#logo{width:42px;height:42px;transform:skew(-8deg);color:#151719;background:linear-gradient(180deg,#ffd859,#ffad0a);border:1px solid #ffef99;border-radius:10px;padding:6px;stroke-width:2.7;box-shadow:0 4px 14px #ffb70044,inset 0 1px #fff6}
+button,#money,nav,dialog,#meter{background:var(--panel);border:1px solid var(--edge);color:#eef1f6;border-radius:12px;box-shadow:0 6px 18px #0006,inset 0 1px #ffffff1f;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+button,#money{font:inherit;height:44px;min-width:44px;padding:0 12px;cursor:pointer;transition:background .13s,transform .12s,border-color .16s,box-shadow .16s}
+button:hover{background:linear-gradient(180deg,#343b45f0,#1e232af5);border-color:#ffffff38}
+button:active{transform:translateY(2px)}
+button:focus{outline:none}
+button:focus-visible{outline:2px solid #8bd4ff;outline-offset:2px}
+#money{cursor:default;font:800 18px ui-monospace,SFMono-Regular,Menlo,monospace;color:#ffd048;padding:0 14px 0 10px;gap:8px;font-variant-numeric:tabular-nums;transition:transform .18s cubic-bezier(.34,1.56,.64,1),border-color .2s}
+#money.bump{transform:scale(1.14);border-color:#ffcb3999;box-shadow:0 0 16px #ffb70044}
+#money i,.coin{border:2.5px solid #ffe88f;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe066,#f29e00);box-shadow:inset 0 0 0 2px #c87600,0 2px 4px #0007;width:20px;height:20px;display:inline-block;flex-shrink:0}
+#head{gap:7px;font-size:14px;font-weight:700;padding:0 13px}
+#head .dot{width:7px;height:7px;border-radius:50%;background:#4cc9f0;box-shadow:0 0 8px #4cc9f0;flex-shrink:0}
+#head.spike .dot{background:#ff6b2b;box-shadow:0 0 9px #ff6b2b}
+#head.spike{border-color:#ff7b2966}
+/* 左侧工业数字压力计 */
+#meter{position:absolute;left:2.8%;top:max(78px,calc(env(safe-area-inset-top) + 60px));flex-direction:column;align-items:stretch;padding:9px 12px 10px;gap:6px;min-width:154px;border-radius:12px;pointer-events:none;z-index:2;border-left:3px solid #ffbe2688;transition:border-color .18s,box-shadow .18s}
+#meter.hot{border-color:#ff5e1f;box-shadow:0 0 22px #ff4d0044,inset 0 1px #ffae7033}
+#meter .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#meter .tag{display:flex;align-items:center;gap:5px;font:800 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.4px;color:#9da6b3}
+#meter .led{width:6px;height:6px;border-radius:50%;background:#39d98a;box-shadow:0 0 6px #39d98a;transition:background .15s,box-shadow .15s}
+#meter.hot .led{background:#ff4d24;box-shadow:0 0 10px #ff4d24}
+#meter .cnt{font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9d0da;background:#ffffff12;padding:2px 6px;border-radius:4px}
+#meter .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#98a2b2}
+#meter .hard{color:#ffd266;background:#ffbe261e;border:1px solid #ffbe2644;padding:2px 5px;border-radius:4px}
+#meter .hard.extreme{color:#ff865c;background:#ff4d2424;border-color:#ff4d2455}
+#meter .hard.soft{color:#7ee6a8;background:#39d98a1a;border-color:#39d98a44}
+#meter .peak{color:#b6c0cf;font-variant-numeric:tabular-nums}
+#meter .readout{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#meter .val{font:900 18px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#ffe28a;font-variant-numeric:tabular-nums;text-shadow:0 0 10px #ffb70033}
+#meter.hot .val{color:#ff7a45;text-shadow:0 0 12px #ff4d0055}
+#meter .ton{font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8f98a6;font-variant-numeric:tabular-nums}
+#meter .bar{position:relative;height:7px;border-radius:4px;background:#0a0d11;border:1px solid #ffffff16;overflow:hidden}
+#meter .fill{height:100%;width:0%;border-radius:3px;background:linear-gradient(90deg,#ffd54f 0%,#ff9100 62%,#ff3d00 100%);box-shadow:0 0 10px #ff910088;transition:width .05s linear}
+#meter .ticks{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 11px,#0d1016cc 11px 13px);pointer-events:none}
+#hint{position:absolute;left:50%;bottom:max(calc(4% + 124px),calc(env(safe-area-inset-bottom) + 124px));transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.4px;color:#ffe7a8;background:#14181ee0;border:1px solid #ffbe2644;padding:6px 14px;border-radius:99px;box-shadow:0 6px 18px #0007;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap;z-index:2}
+#hint.show{opacity:1;transform:translateX(-50%) translateY(-2px)}
+/* 底部重型机械操控台 */
+nav{position:absolute;bottom:max(3.6%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:11px 12px 13px;gap:8px;border-radius:20px;background:linear-gradient(180deg,#252a32f5,#111419fa);border:1px solid #ffffff26;box-shadow:0 16px 38px #000a,inset 0 1px #ffffff28;z-index:3;overflow:hidden}
+nav::after{content:'';position:absolute;left:18px;right:18px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:repeating-linear-gradient(-55deg,#ffb80c 0 7px,#181b20 7px 14px);opacity:.78;pointer-events:none}
+.item{position:relative;height:84px;width:82px;flex-direction:column;gap:1px;background:linear-gradient(180deg,#ffffff14,#ffffff06);font-size:12px;font-weight:700;padding:2px 0 6px;border-color:#ffffff18;box-shadow:inset 0 1px #ffffff16;color:#cfd5de;border-radius:13px}
+.item:hover{background:linear-gradient(180deg,#ffffff22,#ffffff0c);color:#fff}
+img{width:60px;height:56px;object-fit:contain;filter:drop-shadow(0 5px 5px #0008);transition:transform .16s}
+.item:hover img{transform:scale(1.06)}
+.on,.on:hover{background:linear-gradient(180deg,#ffb8003d,#ff900014);border:1.5px solid #ffc32e;color:#ffd352;box-shadow:0 0 18px #ffb4002a,inset 0 1px #ffe78855}
+.on::after{content:'';position:absolute;top:0;left:24%;right:24%;height:2px;border-radius:0 0 4px 4px;background:#ffe07a;box-shadow:0 0 8px #ffc733}
+#press{position:relative;height:82px;width:188px;background:linear-gradient(180deg,#ffe066 0%,#ffb30b 68%,#eb8d00 100%);border:1px solid #fff099;box-shadow:0 5px 0 #994d00,0 10px 22px #0007,inset 0 2px #fff6b8;color:#1e1504;font-size:21px;font-weight:1000;letter-spacing:.6px;margin:0 2px 4px 6px;border-radius:14px;overflow:hidden}
+#press::before{content:'';position:absolute;inset:0;background:linear-gradient(125deg,#ffffff38 0%,transparent 38%,transparent 65%,#00000010 100%);pointer-events:none}
+#press svg{stroke-width:3;width:26px;height:26px}
+#press:hover{background:linear-gradient(180deg,#ffe67d 0%,#ffbd1f 70%,#f09600 100%)}
+#press.down{transform:translateY(4px);background:linear-gradient(180deg,#ff9e08,#de6e00);box-shadow:0 1px 0 #8a4200,inset 0 3px 8px #7a3800aa;color:#160d00}
+#shop{width:66px;min-width:0;gap:7px;background:linear-gradient(180deg,#2c323cf0,#1b1f26f5);border-color:#ffb80030}
+#shop svg{color:#ffc633;width:27px;height:27px}
+/* 商店弹窗：工业器材库 */
+dialog{padding:20px 22px 22px;background:var(--panel-solid);border:1px solid #ffffff2b;border-radius:20px;max-width:94vw;box-shadow:0 24px 60px #000c,inset 0 1px #ffffff24;overflow:hidden}
+dialog::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:repeating-linear-gradient(-55deg,#ffb80c 0 10px,#181b20 10px 20px)}
+dialog::backdrop{background:#06090eb8;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+dialog .row{justify-content:space-between;font-size:20px;font-weight:900;letter-spacing:.5px}
+.dlg-title{display:flex;align-items:center;gap:8px}
+.dlg-title i{width:8px;height:8px;border-radius:2px;background:#ffbe26;box-shadow:0 0 8px #ffbe26;display:inline-block}
+#shopCash{display:inline-flex;align-items:center;gap:6px;font:800 15px ui-monospace,SFMono-Regular,Menlo,monospace;color:#ffd048;background:#0d1015e0;border:1px solid #ffffff20;border-radius:99px;padding:5px 12px;font-variant-numeric:tabular-nums}
+#shopCash .coin{width:15px;height:15px;border-width:2px}
+#close{height:36px;min-width:36px;padding:0;border-radius:10px;font-size:16px}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px;max-height:min(64vh,460px);overflow-y:auto;padding:2px 4px 6px 2px;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+#grid::-webkit-scrollbar{width:6px}#grid::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:99px}
+#grid button{height:138px;width:min(26vw,124px);padding:6px 4px 10px;gap:2px;justify-content:space-between}
+#grid button.on::after{display:none}
+#grid img{width:62px;height:56px}
+.mat-tag{font-size:10px;font-weight:700;color:#9da7b6;background:#ffffff10;padding:1px 6px;border-radius:4px;letter-spacing:.2px}
+small{color:#ffcb39;font-size:12px;font-weight:800}
+small.owned{color:#7ee6a8}
+small.reward{color:#a8b4c4;font-size:10.5px;font-weight:600}
+#pop{position:absolute;top:24%;left:50%;transform:translate(-50%,-50%) scale(.9);font-size:28px;font-weight:1000;letter-spacing:.5px;color:#ffe16b;text-shadow:0 3px 12px #000d,0 0 22px #ff990077;pointer-events:none;white-space:nowrap;opacity:0;z-index:4}
+#pop.show{animation:popFloat 1.25s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes popFloat{0%{opacity:0;transform:translate(-50%,-18%) scale(.72)}18%{opacity:1;transform:translate(-50%,-62%) scale(1.12)}35%{transform:translate(-50%,-72%) scale(1)}82%{opacity:1;transform:translate(-50%,-96%) scale(1)}100%{opacity:0;transform:translate(-50%,-128%) scale(.95)}}
+@media(max-width:800px),(max-height:520px){header{gap:4px}b{font-size:22px}.sub{display:none}#logo{width:32px;height:32px}.row{gap:5px}button,#money{min-width:34px;height:36px;padding:0 8px;font-size:13px;border-radius:10px}#head span{display:none}#meter{top:max(60px,calc(env(safe-area-inset-top) + 46px));padding:6px 9px;min-width:124px;gap:4px}#meter .val{font-size:14px}#meter .ton,#meter .cnt{font-size:9px}#hint{bottom:max(calc(4% + 86px),calc(env(safe-area-inset-bottom) + 86px));font-size:11.5px}nav{gap:5px;padding:7px 8px 9px}.item,#shop{width:9vw;min-width:0;height:62px;font-size:11px}img{width:42px;height:39px}#press{height:60px;width:25vw;font-size:16px;margin-left:1px}}
+@media(max-width:600px) and (orientation:portrait){nav{width:94%;display:grid;grid-template-columns:repeat(6,1fr);bottom:max(12px,env(safe-area-inset-bottom));padding:9px 9px 11px}.item,#shop,#press{width:100%}#press{grid-column:1/-1;height:52px;margin:2px 0 3px;font-size:19px}#full{display:none}#money i{width:16px;height:16px}#money{gap:4px}header{inset:max(12px,env(safe-area-inset-top)) 3% auto}#meter{top:max(56px,calc(env(safe-area-inset-top) + 44px))}#hint{bottom:max(150px,calc(env(safe-area-inset-bottom) + 150px))}}
+@media(max-width:385px){header b{font-size:18px}#logo{display:none}}
+</style>
+<canvas></canvas><div id=shade></div>
+<header>
+ <div class=brand><svg id=logo viewBox="0 0 24 24"><path d="M10 2h4v5h-4zM4 8h16v3H4zM3 21h18M8 14l4 3 4-3"/></svg><div class=brand-text><b>压一压</b><span class=sub>HYDRAULIC LAB</span></div></div>
+ <div class=row><div id=money><i></i><span id=cash></span></div><button id=head title="切换压头"></button><button id=haptic aria-label="震动"></button><button id=sound title="音效"></button><button id=full title="全屏"></button></div>
+</header>
+<div id=meter>
+ <div class=top><span class=tag><i class=led></i>PRESSURE</span><span class=cnt id=ccnt>已压 0</span></div>
+ <div class=readout><span class=val id=mval>0.0 MPa</span><span class=ton id=mton>0.0 T</span></div>
+ <div class=bar><div class=fill id=mfill></div><div class=ticks></div></div>
+ <div class=meta><span class=hard id=mhard>中等</span><span class=peak id=mpeak>PEAK 0.0</span></div>
+</div>
+<div id=hint>点击台面换新 · 拖动旋转视角</div>
+<nav><button id=shop class=item><svg viewBox="0 0 24 24"><path d="M3 10v11h18V10M2 9l2-6h16l2 6q-2 5-5 1-3 4-5 0-3 4-5 0-3 4-5-1ZM9 21v-6h6v6"/></svg>商店</button><button id=press><svg viewBox="0 0 24 24"><path d="M5 4l7 6 7-6M5 11l7 6 7-6M4 22h16"/></svg>长按下压</button></nav>
+<div id=pop></div>
+<dialog>
+ <div class=row><span class=dlg-title><i></i>实验室器材库</span><div class=row><span id=shopCash><i class=coin></i><span id=scash></span></span><button id=close>✕</button></div></div>
+ <div id=grid></div>
+</dialog>
+<script>/*game*/</script></html>

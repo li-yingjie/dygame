@@ -1,0 +1,37 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>捏味小馆 · 流油咸鸭蛋</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+body{margin:0;background:#39342b;display:grid;place-items:center;height:100dvh;color:#183e52;font-family:"PingFang SC","Microsoft Yahei",sans-serif}
+main{position:relative;overflow:hidden;container-type:size;width:min(100vw,59dvh);height:100dvh;background:repeating-linear-gradient(90deg,#d19b6414 0 16px,transparent 16px 32px),repeating-linear-gradient(#d19b6414 0 16px,transparent 16px 32px),#fff6df}
+#stage{position:absolute;top:50%;left:50%;width:min(100cqw,51cqh);aspect-ratio:390/754;transform:translate(-50%,-50%);container-type:inline-size;text-align:center}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 6%;height:13cqw}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:2cqw;font-weight:650}
+button:active{transform:translateY(2px)}
+.brand{display:flex;align-items:center;gap:2cqw;font-size:4cqw;letter-spacing:.5cqw;font-weight:800}
+svg{width:5.5cqw;height:5.5cqw;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{width:8cqw;height:8cqw;color:#b84924}
+#sound{border:1px solid #183e5240;background:#fffcf277;border-radius:8cqw;width:12cqw;height:10cqw}
+#sound.off .waves,#sound:not(.off) .slash{display:none}
+h1{font:900 10.6cqw/1.15 "Songti SC",STSong,"Noto Serif SC",serif;letter-spacing:.5cqw;margin:4cqw 0 2cqw}
+.mode{display:inline-flex;padding:1cqw;background:#dbc6a980;border-radius:8cqw}
+.mode button{font-size:3.55cqw;padding:1.55cqw 4cqw;border-radius:7cqw;color:#765d43}
+.mode .chosen{background:#fffdf3;color:#a33b1d;box-shadow:0 2px 4px #7c4c2926}
+canvas{width:100%;height:103cqw;display:block;touch-action:none;cursor:pointer;outline-offset:-3px}
+#hint{font-size:4.8cqw;line-height:7cqw;font-weight:700;margin:0}
+#phase{display:flex;justify-content:center;align-items:center;gap:2cqw;font-size:3.55cqw;margin:2.5cqw auto 5.5cqw;color:#907c64}
+#phase i{width:9cqw;height:1px;background:#bdad95}
+#phase .active{color:#b23812;font-weight:bold}
+footer{display:flex;justify-content:center;gap:3cqw}
+footer button{width:35cqw;height:13.5cqw;border-radius:4cqw;font-size:4.2cqw;background:#fffbed;box-shadow:0 1cqw #cbb89a;border:1px solid #d9c8ae}
+#action{background:#194861;color:white;box-shadow:0 1cqw #0d3043;width:48cqw;border-color:#194861}
+</style>
+<main><div id=stage>
+<header><div class=brand><svg viewBox="0 0 32 32"><path d="M2 15Q4 28 16 28T30 15ZM8 30H24M7 12Q9 4 17 7Q22 1 26 12M13 4L14 1"/></svg>捏味小馆</div><button id=sound aria-label="音效" aria-pressed=true><svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z"/><path class=waves d="M16 8Q20 12 16 16M19 5Q25 12 19 19"/><path class=slash d="M16 10L21 15M21 10L16 15"/></svg></button></header>
+<h1>流油咸鸭蛋</h1>
+<div class=mode><button>薄壳</button><button class=chosen>酥脆</button><button>硬壳</button></div>
+<canvas tabindex=0 aria-label="按住咸鸭蛋捏碎，拖动揉捏，也可按空格"></canvas>
+<p id=hint aria-live=polite></p>
+<div id=phase><span>敲裂</span><i></i><span>剥壳</span><i></i><span>挤黄</span><i></i><span>揉捏</span></div>
+<footer><button id=reset><svg viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 6 18M4 4V10H10"/></svg>重新捏</button><button id=action></button></footer>
+</div></main>
+<script src="egg.js"></script></html>

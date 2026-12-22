@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>树讨厌你！Trees Hate You 3D</title>
+  <link rel="stylesheet" href="./style.css?v=5" />
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- 顶部 HUD -->
+  <div id="hud" class="hidden">
+    <div class="trail-heading"><span class="eyebrow">FOREST SERVICE · 单程徒步</span><strong id="chapter-name">01 / 不太友善的森林</strong><span id="checkpoint-text">营地 0 / 4</span></div>
+    <div class="hud-left">
+      <div class="stat-pill">
+        <span class="stat-icon">×</span>
+        <span>死亡 <strong id="death-count">0</strong></span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-icon">◷</span>
+        <span id="timer-text">00:00</span>
+      </div>
+      <button id="change-character-btn" class="hud-btn" title="切换旅伴">许飞</button>
+      <button id="hat-btn" class="hud-btn" title="切换帽子">帽子</button>
+      <button id="mute-btn" class="hud-btn" title="开关音效">🔊</button>
+    </div>
+
+    <div class="hud-center">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>🧺 野餐地</span>
+          <span id="distance-text">距离回家 210m</span>
+          <span>🏠 家</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill"></div>
+          <div id="progress-player">🏃</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button id="pause-btn" class="hud-btn" title="暂停 (Esc)">Ⅱ 暂停</button>
+      <button id="restart-cp-btn" class="hud-btn" title="回到检查点 (R)">↺ 重试 R</button>
+    </div>
+  </div>
+
+  <!-- 搞笑弹幕 / 吐槽横幅 -->
+  <div role="status" id="toast-banner" class="toast hidden"></div>
+
+  <!-- 检查点横幅 -->
+  <div role="status" id="cp-banner" class="cp-banner hidden">🚩 检查点已激活！</div>
+
+  <!-- 开始菜单 -->
+  <div id="start-overlay" class="overlay">
+    <div class="start-masthead"><span>THY / 森林徒步指南</span><span>独立网页习作 · 01</span></div>
+    <div class="card start-card">
+      <div class="badge">一段不太友善的回家路</div>
+      <p class="title-en">TREES<br>HATE <em>YOU.</em></p>
+      <h1>树讨厌你。</h1>
+      <p class="desc">野餐结束了，你只想回家。<br>可惜，这片森林有自己的想法。</p>
+      <button id="choose-character-btn" disabled class="character-entry">选择旅伴 · 许飞 →</button>
+      <p id="asset-status" role="status"></p>
+      <button id="start-btn" class="primary-btn">走吧，回家 <span>↗</span></button>
+      <p class="start-note">210 米小路 / 4 个营地 / 无数坏心眼</p>
+      <div class="controls-grid">
+        <div class="ctrl-item"><kbd>WASD</kbd> 移动</div>
+        <div class="ctrl-item"><kbd>空格</kbd> 跳跃</div>
+        <div class="ctrl-item"><kbd>R</kbd> 重试</div>
+        <div class="ctrl-item"><kbd>ESC</kbd> 暂停</div>
+      </div>
+    </div>
+    <div class="field-note"><span>来自森林管理处的温馨提示</span><strong>请相信路牌。<br>后果由您自负。</strong><small>— 树木联合会</small></div>
+    <div class="start-footer"><span>看起来很安静，对吧？</span><span>建议佩戴一顶毫无用处的帽子。</span></div>
+  </div>
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="card"><div class="badge">休息一下</div><h2>树也需要喘口气。</h2><p class="desc">计时和机关已暂停。准备好了再出发。</p><button id="resume-btn" class="primary-btn">继续徒步</button></div>
+  </div>
+
+  <div id="character-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+    <section class="character-panel">
+      <header class="character-header"><div><span class="eyebrow">后会友期 / 山野特别篇</span><h2 id="picker-title">这一次，和谁一起走？</h2><p>8 位旅伴，全员出发。选择你今天的徒步搭子。</p></div><button id="character-cancel" class="close-picker" aria-label="关闭角色选择">✕</button></header>
+      <div class="character-layout">
+        <div class="character-gallery"><div id="character-grid"></div><p class="character-footnote">节目穿搭灵感 · 卡通演绎 · 所有角色移动与跳跃能力相同</p></div>
+        <div class="character-detail"><div id="character-preview" aria-label="角色三维预览"></div><div class="rotation-controls"><button id="rotate-left" aria-label="向左旋转角色">↶</button><span>360° 角色预览</span><button id="rotate-right" aria-label="向右旋转角色">↷</button></div><span id="character-pair"></span><h3 id="character-name"></h3><p id="character-outfit"></p><button id="character-confirm" class="primary-btn">一起出发 ↗</button></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 死亡快速提示条（不挡视野，按空格/R/点击立刻复活） -->
+  <div id="death-overlay" class="death-bar hidden">
+    <div class="death-title" id="death-title">被树拍扁了！</div>
+    <div class="death-sub" id="death-reason">这棵树显然对你意见很大</div>
+    <button id="respawn-btn" class="primary-btn small-btn">按 空格 / R 立即复活</button>
+  </div>
+
+  <!-- 通关弹窗 -->
+  <div id="win-overlay" class="overlay hidden">
+    <div class="card win-card">
+      <div class="badge win-badge">🎉 奇迹生还！</div>
+      <h1>你终于回到家了！</h1>
+      <p class="desc" id="win-comment">整片森林的树气得叶子都掉光了。</p>
+      <div class="win-stats">
+        <div class="win-stat">
+          <div class="win-stat-num" id="win-deaths">0</div>
+          <div class="win-stat-label">总死亡次数</div>
+        </div>
+        <div class="win-stat">
+          <div class="win-stat-num" id="win-time">00:00</div>
+          <div class="win-stat-label">通关用时</div>
+        </div>
+      </div>
+      <button id="play-again-btn" class="primary-btn">再被树虐一次 🌲</button>
+    </div>
+  </div>
+
+  <!-- 帽子商店弹窗 -->
+  <div id="hat-modal" class="overlay hidden">
+    <div class="card hat-card">
+      <h2>徒步装备间</h2>
+      <p class="subtitle-sm">死得越多，解锁越尊贵的装备（纯装饰，不防砸）</p>
+      <div id="hat-list" class="hat-list"></div>
+      <button id="close-hat-btn" class="primary-btn small-btn">继续逃命</button>
+    </div>
+  </div>
+
+  <div class="play-hint">WASD 移动 <span>·</span> 空格 跳跃 <span>·</span> R 重试</div>
+  <!-- 移动端触控层 -->
+  <div id="mobile-controls" class="mobile-controls hidden">
+    <div id="joystick-zone" class="joystick-zone">
+      <div id="joystick-base" class="joystick-base">
+        <div id="joystick-knob" class="joystick-knob"></div>
+      </div>
+    </div>
+    <button id="mobile-jump-btn" class="mobile-jump-btn">跳</button>
+  </div>
+
+  <script type="module" src="./js/game.js?v=5"></script>
+</body>
+</html>

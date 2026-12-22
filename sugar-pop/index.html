@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>糖壳噗噗</title>
+<style>*{margin:0}body{background:#30202a;display:grid;place-items:center;height:100dvh}canvas{width:min(100vw,55dvh);height:100dvh;touch-action:none;user-select:none;cursor:pointer}</style>
+<canvas aria-label="糖壳噗噗，按住软糖捏碎糖壳"></canvas><script src="play.js"></script><script>
+const el=document.querySelector('canvas'),ctx=el.getContext('2d'),game=sugar(ctx)
+let scale,ox,oy,last=performance.now()
+function resize(){let d=Math.min(3,devicePixelRatio);el.width=el.clientWidth*d;el.height=el.clientHeight*d;scale=Math.min(el.width/360,el.height/680);ox=(el.width-360*scale)/2;oy=(el.height-680*scale)/2;ctx.setTransform(scale,0,0,scale,ox,oy)}
+resize();onresize=resize
+function pos(e){let r=el.getBoundingClientRect();return [((e.clientX-r.left)*el.width/r.width-ox)/scale,((e.clientY-r.top)*el.height/r.height-oy)/scale]}
+el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);game.down(...pos(e))}
+el.onpointermove=e=>game.move(...pos(e))
+el.onlostpointercapture=el.onpointerup=el.onpointercancel=onblur=game.up
+function frame(now){game.draw((now-last)/1000);last=now;requestAnimationFrame(frame)}requestAnimationFrame(frame)
+</script></html>

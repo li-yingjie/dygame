@@ -1,0 +1,11 @@
+// Names verified against Mango TV's 后会友期. Outfits are stylized travel interpretations.
+export const CHARACTERS = [
+ {id:'xufei',name:'许飞',pair:'许飞 × 厉娜',tag:'随性音乐人',outfit:'短发 · 深色背带裤 · 米白内搭',head:'Head_Round',hairMesh:'Hair_Short',clothes:'Clothes_Overalls',coat:0xe7decb,pants:0x384747,shoes:0xddd7c6,hair:0x302820,skin:0xe9bc9a,accent:'#6b8171',accessory:'camera'},
+ {id:'lina',name:'厉娜',pair:'许飞 × 厉娜',tag:'轻装旅行家',outfit:'侧分短发 · 雾蓝外套 · 茶色眼镜',head:'Head_Basic',hairMesh:'Hair_Part',clothes:'Clothes_BasicFemale',coat:0x8bb6ca,pants:0x666c47,shoes:0x92734f,hair:0x553a28,skin:0xf0c2a4,accent:'#89aabb',glasses:true,bag:0x8d6344},
+ {id:'matianyu',name:'马天宇',pair:'马天宇 × 张萌',tag:'松弛漫游者',outfit:'蓬松黑发 · 奶白针织 · 浅蓝长裤',head:'Head_Chin',hairMesh:'Hair_Fancy',clothes:'Clothes_BasicMale',coat:0xf0e9d8,pants:0x91aabb,shoes:0xf2eadb,hair:0x242321,skin:0xedc4a8,accent:'#b3b8a2'},
+ {id:'zhangmeng',name:'张萌',pair:'马天宇 × 张萌',tag:'户外行动派',outfit:'高马尾 · 赤陶色短外套 · 深色短靴',head:'Head_Basic',hairMesh:'Hair_Ponytail',clothes:'Clothes_BasicFemale',coat:0xbb6a4b,pants:0x343a36,shoes:0x352c28,hair:0x382a23,skin:0xf0c1a4,accent:'#ba7962',bag:0x645641},
+ {id:'wangzixuan',name:'王子璇',pair:'王子璇 × 文吉儿',tag:'山野记录者',outfit:'长发 · 浅绿冲锋衣 · 棕色双肩包',head:'Head_Gaunt',hairMesh:'Hair_Long',clothes:'Clothes_BasicFemale',coat:0xb5c99c,pants:0x3e4540,shoes:0xe2ded1,hair:0x352b25,skin:0xf0c9b1,accent:'#a5b783',bag:0x8b6542},
+ {id:'wenjier',name:'文吉儿',pair:'王子璇 × 文吉儿',tag:'彩色随笔家',outfit:'长发针织帽 · 莓果色上衣 · 彩色围巾',head:'Head_Round',hairMesh:'Hair_Long',clothes:'Clothes_BasicFemale',coat:0x966376,pants:0xc8ad87,shoes:0x5c4036,hair:0x51372c,skin:0xe8bca2,accent:'#ac8398',accessory:'beanie',scarf:0xd6a35f},
+ {id:'qingzhi',name:'青稚',pair:'青稚 × 白小纯',tag:'童趣冒险家',outfit:'蓬松刘海 · 奶黄图案卫衣 · 运动鞋',head:'Head_Round',hairMesh:'Hair_Bowl',clothes:'Clothes_BasicMale',coat:0xe8c77b,pants:0x536476,shoes:0xece5d7,hair:0x282522,skin:0xe6b792,accent:'#c5a96c',accessory:'patch',bag:0x535e49},
+ {id:'baixiaochun',name:'白小纯',pair:'青稚 × 白小纯',tag:'城市徒步客',outfit:'侧分黑发 · 炭灰运动外套 · 浅色长裤',head:'Head_Chin',hairMesh:'Hair_Fancy',clothes:'Clothes_BasicMale',coat:0x3e4a51,pants:0xb9b5a5,shoes:0xece6d6,hair:0x242221,skin:0xe6b99c,accent:'#748995',bag:0x4c545b},
+];
